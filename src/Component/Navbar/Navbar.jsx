@@ -13,7 +13,7 @@ export default function Navbar() {
 
   return (
     <>
-    <nav className='py-4 shadow-2xl dark:bg-[#1c262e] dark:text-white'>
+    <nav className='py-4 shadow-lg bg-white dark:bg-[#1c262e] fixed z-10 w-full dark:text-white'>
       <div className="w-11/12 m-auto flex justify-between items-center">
         <Link to='/' className='text-2xl font-bold'>Where in the world?</Link>
         

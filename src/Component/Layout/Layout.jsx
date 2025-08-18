@@ -9,7 +9,7 @@ export default function Layout() {
     <>
         <Navbar/>
 
-        <div className=" bg-[#f1f1f1] dark:bg-[#222e37] dark:text-white min-h-screen ">
+        <div className=" bg-[#f1f1f1]  dark:bg-[#222e37] dark:text-white min-h-screen ">
           <Outlet/>
         </div>
 

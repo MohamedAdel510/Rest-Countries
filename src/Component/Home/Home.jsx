@@ -1,50 +1,51 @@
-import React, { useState, useEffect  } from "react";
+import React, { useState, useEffect } from "react";
 import styles from "./Home.module.css";
-import Country from './../Country/Country';
+import Country from "./../Country/Country";
 import axios from "axios";
-import Loading from './../Loading/Loading';
-
-
+import Loading from "./../Loading/Loading";
+import { useForm } from "react-hook-form";
+import Search from './../Search/Search';
 
 export default function Home() {
+  const [allCountries, setAllCounties] = useState(null);
+  const [searchResult, setSearchResult] = useState(null);
 
 
-  const [allCountries, setAllCounties] = useState([]);
-  
 
-
-  function getAllCountries(){
-    axios.get('https://restcountries.com/v3.1/all?fields=name,flags,capital,population,region')
-    .then((response) => {
-      setAllCounties( response.data );
-    }).catch((response) => {
+  function getAllCountries() {
+    axios
+      .get(
+        "https://restcountries.com/v3.1/all?fields=name,flags,capital,population,region"
+      )
+      .then((response) => {
+        setAllCounties(response.data);
+      })
+      .catch((response) => {
         console.log("Error fetching countries:", response.message);
-    });
+      });
   }
-
-  function search(value){
+  
+  function search(value) {
+    let res = [];
     if(value != ""){
-      const searchedCountries = allCountries.filter( ( country ) =>   country.name.common.toLowerCase().includes(value.toLowerCase()) );
-      setAllCounties(searchedCountries);
+      res = allCountries.filter((country) => country.name.common.toLowerCase().includes(value.toLowerCase()));
+      setSearchResult(res);
+      // console.log(value, res);
+      
+    }else{
+      setSearchResult(null);
     }
-    else{
-      getAllCountries();
-    }
-    console.log(searchedCountries);
+    
   }
-
 
   useEffect(() => {
-    
     getAllCountries();
-
   }, []);
-
 
   return (
     <>
-      <div className="container w-11/12 mx-auto py-14">
-        <form className=" flex gap-5 flex-wrap items-center justify-between">
+      <div className="container w-11/12 mx-auto py-14 ">
+        <form className=" flex gap-5 flex-wrap items-center mt-12 justify-between">
           <div className="relative w-full md:w-1/3 ">
             <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
               <svg
@@ -64,7 +65,8 @@ export default function Home() {
               </svg>
             </div>
             <input
-            onChange={ ( e ) => { search(e.target.value) }}
+              
+              onChange={(e) => {search(e.target.value)}}
               type="search"
               id="default-search"
               className="block w-full p-4 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
@@ -77,24 +79,24 @@ export default function Home() {
             id="small"
             className="block w-52 p-2 mb-6 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
           >
-            <option defaultValue >Filter by country</option>
-            <option value="US">ِAsia</option>
-            <option value="US">Africa</option>
-            <option value="CA">Europe</option>
-            <option value="FR">South America</option>
-            <option value="FR">North America</option>
-            <option value="DE">Australia</option>
-            <option value="DE">Australia</option>
+            <option defaultValue>Filter by country</option>
+            <option value="Asia">Asia</option>
+            <option value="Africa">Africa</option>
+            <option value="Europe">Europe</option>
+            <option value="South America">South America</option>
+            <option value="North America">North America</option>
+            <option value="Australia">Australia</option>
+       
           </select>
         </form>
 
         <div className="grid sm:grid-cols-2  lg:grid-cols-4 gap-5 mt-9">
-
-         {allCountries.length != 0 ? allCountries.map((country, indx) => <Country key={indx} props = {country} />) : <Loading/>  }
+          
+          {searchResult? <Search  searchResult = {searchResult} /> : allCountries?.map((country, indx) => <Country key={indx} props={country} />) }
 
         </div>
       </div>
     </>
   );
 }
-``
+;

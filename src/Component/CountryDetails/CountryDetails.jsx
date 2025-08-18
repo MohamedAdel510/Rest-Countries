@@ -38,8 +38,8 @@ export default function CountryDetails() {
 
     <>
     {Country.length != 0 ? 
-      <div className="w-11/12 mx-auto py-14">
-      <Link to='/' className='flex items-center bg-white shadow-lg dark:bg-[#1c262e] w-fit px-5 rounded-lg shadow-lg '>
+      <div className="w-11/12 mx-auto py-14 ">
+      <Link to='/' className='flex items-center bg-white shadow-lg dark:bg-[#1c262e] w-fit px-5 rounded-lg shadow-lg mt-10'>
         <IoIosArrowBack /> <span>Back</span>
       </Link>
 
