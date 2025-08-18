@@ -9,6 +9,7 @@ import Countrie from './Component/Home/Home';
 import Notfound from './Component/Notfound/Notfound';
 import CountryDetails from './Component/CountryDetails/CountryDetails';
 
+
 const router = createBrowserRouter([
   {paht: "", element: <Layout/>, children: [
     {index: true, element: <Home/>},

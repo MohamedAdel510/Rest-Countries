@@ -8,8 +8,10 @@ import Search from './../Search/Search';
 
 export default function Home() {
   const [allCountries, setAllCounties] = useState(null);
+  const [FilterdCountries, setFilterdCountries] = useState(null);
   const [searchResult, setSearchResult] = useState(null);
-
+  
+  // const [Filter, setFilter] = useState(null);
 
 
   function getAllCountries() {
@@ -28,7 +30,9 @@ export default function Home() {
   function search(value) {
     let res = [];
     if(value != ""){
-      res = allCountries.filter((country) => country.name.common.toLowerCase().includes(value.toLowerCase()));
+      res =  FilterdCountries ? FilterdCountries.filter((country) => country.name.common.toLowerCase().includes(value.toLowerCase())) :
+       allCountries.filter((country) => country.name.common.toLowerCase().includes(value.toLowerCase()));
+
       setSearchResult(res);
       // console.log(value, res);
       
@@ -38,9 +42,37 @@ export default function Home() {
     
   }
 
+
+  function filter(value) {
+
+    let res = [];
+    if(value != "All"){
+      //region
+
+      //searchResult ? searchResult.filter((country) => country.region.toLowerCase().includes(value.toLowerCase())) :
+      
+      res = allCountries.filter((country) => country.region.toLowerCase().includes(value.toLowerCase()));
+      setFilterdCountries(res);
+      setSearchResult(res);
+      // console.log(value, res);
+      
+    }
+    else {
+      
+      setSearchResult(null);
+      // console.log(value, FilterdCountries);
+    }
+    
+  }
+
+
+  
+
   useEffect(() => {
     getAllCountries();
   }, []);
+
+  
 
   return (
     <>
@@ -76,20 +108,21 @@ export default function Home() {
           </div>
 
           <select
+            onChange={ (e) => { filter(e.target.value) }  }
             id="small"
             className="block w-52 p-2 mb-6 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
           >
-            <option defaultValue>Filter by country</option>
+            <option disabled selected >--Filter by country--</option>
+            <option value="All">All</option> 
             <option value="Asia">Asia</option>
             <option value="Africa">Africa</option>
             <option value="Europe">Europe</option>
-            <option value="South America">South America</option>
-            <option value="North America">North America</option>
-            <option value="Australia">Australia</option>
+            <option value="Americas">Americas</option>
+            <option value="Oceania">Australia</option>
        
           </select>
         </form>
-
+        
         <div className="grid sm:grid-cols-2  lg:grid-cols-4 gap-5 mt-9">
           
           {searchResult? <Search  searchResult = {searchResult} /> : allCountries?.map((country, indx) => <Country key={indx} props={country} />) }
